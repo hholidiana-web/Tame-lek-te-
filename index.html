@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskKu - Pengelola Tugas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- LOGIN DAN REGISTER -->
+    <section class="card" id="authCard">
+      <h1>TaskKu</h1>
+      <p class="subtitle">Kelola tugasmu dengan lebih mudah</p>
+
+      <div id="loginForm">
+        <h2>Login</h2>
+        <input type="text" id="loginUser"
+          placeholder="Username" autocomplete="username">
+
+        <input type="password" id="loginPass"
+          placeholder="Password" autocomplete="current-password">
+
+        <button class="gold-btn" onclick="login()">Masuk</button>
+
+        <p>Belum punya akun?
+          <a onclick="showRegister()">Daftar di sini</a>
+        </p>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <h2>Buat Akun</h2>
+        <input type="text" id="regUser"
+          placeholder="Buat Username">
+
+        <input type="password" id="regPass"
+          placeholder="Buat Password">
+
+        <button class="gold-btn" onclick="register()">Daftar</button>
+
+        <p>Sudah punya akun?
+          <a onclick="showLogin()">Login di sini</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD TASKKU -->
+    <section class="dashboard hidden" id="dashboard">
+
+      <header class="topbar">
+        <div>
+          <h1>TaskKu</h1>
+          <p>Selamat datang, <b id="welcomeUser"></b>!</p>
+        </div>
+        <button class="logout" onclick="logout()">Logout</button>
+      </header>
+
+      <div class="task-card">
+        <h2>Daftar Tugas Saya</h2>
+        <p>Atur dan selesaikan tugasmu hari ini.</p>
+
+        <div class="task-input">
+          <input type="text" id="taskInput"
+            placeholder="Masukkan tugas baru...">
+          <button class="gold-btn" onclick="addTask()">Tambah</button>
+        </div>
+
+        <div class="task-summary">
+          <div>
+            <strong id="totalTask">0</strong>
+            <span>Total Tugas</span>
+          </div>
+          <div>
+            <strong id="doneTask">0</strong>
+            <span>Selesai</span>
+          </div>
+          <div>
+            <strong id="pendingTask">0</strong>
+            <span>Belum Selesai</span>
+          </div>
+        </div>
+
+        <h3>Tugas Saya</h3>
+        <ul id="taskList"></ul>
+        <p id="emptyMessage">Belum ada tugas. Yuk, tambahkan tugas pertamamu!</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
